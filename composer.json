@@ -1,0 +1,16 @@
+{
+    "name": "tacuarimedia/contao-season-calendar-bundle",
+    "type": "contao-bundle",
+    "require": {
+        "php": "^8.1",
+        "contao/core-bundle": "^5.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tacuarimedia\\SeasonCalendarBundle\\": "src/"
+        }
+    },
+    "extra": {
+        "contao-manager-plugin": "Tacuarimedia\\SeasonCalendarBundle\\ContaoManager\\Plugin"
+    }
+}

@@ -1,0 +1,83 @@
+<?php
+$months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+/**
+ * Hilfsfunktion: Monat aus Timestamp
+ */
+$getMonth = function($timestamp) {
+    return (int) date('n', $timestamp);
+};
+?>
+
+<div class="season-calendar">
+
+    <!-- HEADER -->
+    <div class="season-calendar__header">
+        <?php foreach ($months as $month): ?>
+            <div class="season-calendar__month"><?= $month ?></div>
+        <?php endforeach; ?>
+    </div>
+
+    <!-- BODY -->
+    <div class="season-calendar__body">
+
+        <?php if (!empty($this->items) && is_array($this->items)): ?>
+
+            <?php foreach ($this->items as $item): ?>
+
+                <?php
+                $startMonth = !empty($item['dateStart']) ? $getMonth($item['dateStart']) : 1;
+                $endMonth   = !empty($item['dateEnd']) ? $getMonth($item['dateEnd']) : 12;
+
+                // Sicherheit
+                if ($endMonth < $startMonth) {
+                    $endMonth = $startMonth;
+                }
+
+                $width  = (($endMonth - $startMonth + 1) * 100) / 12;
+                $offset = (($startMonth - 1) * 100) / 12;
+
+                $barColor  = $item['barColor'] ?: '#5d8f2f';
+                $textColor = $item['textColor'] ?: '#000';
+
+                $title = \Contao\StringUtil::specialchars($item['title']);
+                $subline = \Contao\StringUtil::specialchars($item['subline'] ?? '');
+                ?>
+
+                <div class="season-calendar__row">
+
+                    <!-- TITLE -->
+                    <div class="season-calendar__title">
+                        <strong><?= $title ?></strong>
+                        <?php if ($subline): ?>
+                            <div class="season-calendar__subline"><?= $subline ?></div>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- BAR -->
+                    <div class="season-calendar__bar-wrapper">
+
+                        <div
+                            class="season-calendar__bar"
+                            style="
+                                left: <?= $offset ?>%;
+                                width: <?= $width ?>%;
+                                background: <?= $barColor ?>;
+                                color: <?= $textColor ?>;
+                            "
+                            title="<?= $title ?> (<?= date('d.m.Y', $item['dateStart']) ?> – <?= date('d.m.Y', $item['dateEnd']) ?>)"
+                        >
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+            <p>Keine Einträge vorhanden.</p>
+        <?php endif; ?>
+
+    </div>
+</div>
